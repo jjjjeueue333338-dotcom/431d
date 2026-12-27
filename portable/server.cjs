@@ -11,7 +11,7 @@ const os = require('node:os');
 const { spawn } = require('node:child_process');
 const mc = require('../electron/minecraft.cjs');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const NO_BROWSER = process.argv.includes('--no-browser') || process.env.OBSIDIAN_NO_BROWSER === '1';
 const SHELL_MODE = true;
 

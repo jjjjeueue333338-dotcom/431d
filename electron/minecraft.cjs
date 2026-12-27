@@ -22,7 +22,7 @@ const { spawn, execFile } = require('node:child_process');
 const MANIFEST_URL = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
 const RESOURCES_URL = 'https://resources.download.minecraft.net';
 const BRAND = 'ObsidianClient';
-const BRAND_VERSION = '1.0.0';
+const BRAND_VERSION = '1.1.0';
 
 let manifestCache = null;
 let manifestAt = 0;

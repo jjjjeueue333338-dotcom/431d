@@ -55,6 +55,16 @@ function ModuleSettings({ mod, store }: { mod: ModDef; store: AppStore }) {
         if (s.type === 'select') {
           return <Select key={s.id} label={s.label} value={String(value)} options={s.options ?? []} onChange={(v) => store.setModValue(mod.id, s.id, v)} />;
         }
+        if (s.type === 'color') {
+          return (
+            <div key={s.id} className="modsettings__color">
+              <span>{s.label}</span>
+              <label className="colorswatch" style={{ background: String(value) }}>
+                <input type="color" value={String(value)} onChange={(e) => store.setModValue(mod.id, s.id, e.target.value)} />
+              </label>
+            </div>
+          );
+        }
         return (
           <div className="modsettings__toggle" key={s.id}>
             <span>{s.label}</span>
@@ -88,14 +98,14 @@ export function ClientView({ store, onOpenGame, toast }: { store: AppStore; onOp
     <div className="view view--client">
       <header className="view__head">
         <div>
-          <h2>Модули клиента</h2>
+          <h2>Функции клиента</h2>
           <p>
             {store.enabledCount} из {MODULES.length} активно · настройки сохраняются автоматически
           </p>
         </div>
         <div className="view__head-actions">
           <Btn variant="soft" icon="eye" onClick={onOpenGame}>
-            ClickGUI
+            Открыть меню
           </Btn>
           <Btn
             variant="ghost"
@@ -160,7 +170,7 @@ export function ClientView({ store, onOpenGame, toast }: { store: AppStore; onOp
                       </button>
                       <button type="button" className="modrow__name" onClick={() => setOpen(isOpen ? null : mod.id)}>
                         <strong>{mod.name}</strong>
-                        <em>{mod.desc}</em>
+                        <em>{mod.en} · {mod.desc}</em>
                       </button>
                       <KeyBadge id={mod.id} store={store} compact />
                       <button type="button" className={`modrow__chev ${isOpen ? 'is-open' : ''}`} onClick={() => setOpen(isOpen ? null : mod.id)} aria-label="Настройки">

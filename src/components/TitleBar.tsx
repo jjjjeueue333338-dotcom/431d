@@ -16,10 +16,10 @@ export function TitleBar({ version }: { version: string }) {
 
       <div className="titlebar__hint">
         {isShell
-          ? 'portable-сборка · RShift — ClickGUI'
+          ? 'portable-сборка · RShift — меню визуалов'
           : isElectron
-            ? 'RShift — ClickGUI · правый клик по модулю — настройки'
-            : 'Веб-превью · RShift — ClickGUI'}
+            ? 'RShift — меню визуалов · Ctrl+F — поиск'
+            : 'Веб-превью · RShift — меню визуалов'}
       </div>
 
       {isElectron && !isShell ? (

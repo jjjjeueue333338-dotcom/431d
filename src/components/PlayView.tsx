@@ -65,7 +65,7 @@ export function PlayView({
               Клиент {store.enabledCount ? 'активен' : 'выключен'}
             </span>
             <span className="chip">
-              <Icon name="bolt" size={13} /> {store.enabledCount} / {MODULES.length} модулей
+              <Icon name="bolt" size={13} /> {store.enabledCount} / {MODULES.length} функций
             </span>
             <span className="chip chip--ghost">{version}</span>
           </div>
@@ -81,8 +81,8 @@ export function PlayView({
             Твои правила.
           </h1>
           <p className="hero__sub">
-            Лаунчер собирает и запускает любую версию Minecraft, клиент добавляет ClickGUI, HUD и модули.
-            Ноль лишних клик — один экран до игры.
+            Лаунчер собирает и запускает любую версию Minecraft, а клиент добавляет визуал: прицелы,
+            частицы, Target ESP, HUD и косметику — как PulseVisuals, только своё.
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export function PlayView({
             <Icon name="eye" size={17} />
             <span>
               Превью клиента
-              <em>ClickGUI + HUD</em>
+              <em>меню Visuals / HUD / Utils</em>
             </span>
           </button>
         </div>
@@ -172,7 +172,7 @@ export function PlayView({
           </div>
           <div className="client-card__foot">
             <Btn variant="soft" icon="grid" onClick={() => onOpenGame()}>
-              Открыть ClickGUI
+              Открыть меню клиента
             </Btn>
             <span className="hint-text">RShift в игре</span>
           </div>

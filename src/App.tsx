@@ -10,7 +10,7 @@ import { GameView } from './components/game/GameView';
 import { bridge, isElectron, loadVersions, fallbackVersions } from './lib/api';
 import { useFps, useStore } from './lib/store';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 interface StageDef {
   key: string;
@@ -202,7 +202,10 @@ export default function App() {
     timer.current = window.setInterval(() => {
       p = Math.min(100, p + 1.4 + Math.random() * 2.6);
       setPercent(p);
-      const activeIdx = Math.max(0, THRESHOLDS.findLastIndex((t) => p >= t));
+      let activeIdx = 0;
+      THRESHOLDS.forEach((t, i) => {
+        if (p >= t) activeIdx = i;
+      });
       setStages((prev) => prev.map((s, i) => ({ ...s, status: i < activeIdx ? 'done' : i === activeIdx ? 'active' : 'pending' })));
       for (let i = 0; i <= activeIdx; i++) {
         if (!emitted.has(i)) {

@@ -128,7 +128,7 @@ export function SettingsView({
           <Row label="Анимации" hint="Плавные переходы интерфейса">
             <Toggle on={settings.animations} onChange={(v) => setSettings({ animations: v })} />
           </Row>
-          <Row label="Размытие панелей" hint="Glass-эффект ClickGUI">
+          <Row label="Размытие панелей" hint="Glass-эффект меню визуалов">
             <Toggle on={settings.blur} onChange={(v) => setSettings({ blur: v })} />
           </Row>
           <Row label="Звуки интерфейса" hint="Клики и уведомления">

@@ -42,7 +42,7 @@ export interface AppStore {
   clearLogs: () => void;
 }
 
-const KEY = 'obsidian.store.v1';
+const KEY = 'obsidian.store.v2';
 
 export const ACCENTS = ['#a78bfa', '#4dd4ff', '#7cf03c', '#ff4d6d', '#ffb020', '#ff5ec4'];
 

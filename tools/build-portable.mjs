@@ -14,6 +14,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const cache = path.join(root, '.cache', 'sea');
 const outDir = path.join(root, 'release');
 const SEA_FUSE = 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2';
@@ -143,7 +144,7 @@ if (wantWin) {
     console.warn(`⚠ Windows-сборка пропущена: ${err.message}`);
   }
   if (base) {
-    const target = path.join(outDir, 'ObsidianClient-1.0.0-portable.exe');
+    const target = path.join(outDir, `ObsidianClient-${pkg.version}-portable.exe`);
     fs.copyFileSync(base, target);
     inject(target);
     patchSubsystem(target);
@@ -153,7 +154,7 @@ if (wantWin) {
 
 if (wantLinux) {
   const base = process.execPath;
-  const target = path.join(outDir, 'obsidian-portable-linux');
+  const target = path.join(outDir, `obsidian-portable-${pkg.version}-linux`);
   fs.copyFileSync(base, target);
   inject(target);
   fs.chmodSync(target, 0o755);

@@ -1,7 +1,7 @@
 {
   "name": "obsidian-client",
   "productName": "Obsidian Client",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Obsidian Client — лаунчер Minecraft и визуальный клиент (мод-меню, HUD)",
   "author": "Obsidian Team",
   "license": "Apache-2.0",
