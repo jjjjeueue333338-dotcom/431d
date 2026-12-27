@@ -20,6 +20,9 @@ export const bridge: Bridge | undefined = (window as any).obsidian;
 
 export const isElectron = !!bridge;
 
+/** Portable-сборка (Node SEA + окно Edge): собственного заголовка окна нет */
+export const isShell = bridge?.platform === 'shell';
+
 export const fallbackVersions = [
   { id: '1.21.8', type: 'release' },
   { id: '1.21.4', type: 'release' },

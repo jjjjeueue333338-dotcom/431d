@@ -1,4 +1,4 @@
-import { bridge, isElectron } from '../lib/api';
+import { bridge, isElectron, isShell } from '../lib/api';
 import { Icon } from './ui';
 
 export function TitleBar({ version }: { version: string }) {
@@ -13,10 +13,16 @@ export function TitleBar({ version }: { version: string }) {
         </span>
         <span className="titlebar__tag">v{version}</span>
       </div>
+
       <div className="titlebar__hint">
-        {isElectron ? 'RShift — ClickGUI · правый клик по модулю — настройки' : 'Веб-превью · RShift — ClickGUI'}
+        {isShell
+          ? 'portable-сборка · RShift — ClickGUI'
+          : isElectron
+            ? 'RShift — ClickGUI · правый клик по модулю — настройки'
+            : 'Веб-превью · RShift — ClickGUI'}
       </div>
-      {isElectron ? (
+
+      {isElectron && !isShell ? (
         <div className="titlebar__controls">
           <button type="button" onClick={() => bridge?.window('minimize')} aria-label="Свернуть">
             <Icon name="minimize" size={14} />

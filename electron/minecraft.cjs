@@ -3,7 +3,15 @@
    Работает с любым релизом, поддерживает офлайн-профиль и modern/legacy
    формат аргументов.
    ══════════════════════════════════════════════════════════════════════════ */
-const { app } = require('electron');
+let electronApp = null;
+if (process.versions.electron) {
+  try {
+    const electron = require('electron');
+    electronApp = electron && electron.app ? electron.app : null;
+  } catch {
+    electronApp = null;
+  }
+}
 const fs = require('node:fs');
 const fsp = fs.promises;
 const path = require('node:path');
@@ -21,8 +29,20 @@ let manifestAt = 0;
 let gameProcess = null;
 
 /* ── Пути ─────────────────────────────────────────────────────────────── */
+let customBase = null;
+
+/** Позволяет использовать ядро вне Electron (portable-сборка) */
+function configure(opts) {
+  if (opts && opts.baseDir) customBase = opts.baseDir;
+}
+
 function rootDir() {
-  return path.join(app.getPath('appData'), '.obsidian-client');
+  if (customBase) return customBase;
+  if (electronApp && typeof electronApp.getPath === 'function') {
+    return path.join(electronApp.getPath('appData'), '.obsidian-client');
+  }
+  const base = process.env.APPDATA || path.join(os.homedir(), '.config');
+  return path.join(base, '.obsidian-client');
 }
 
 function dirs() {
@@ -469,8 +489,14 @@ async function launch(opts, send) {
 
   if (settings.closeOnLaunch) {
     setTimeout(() => {
-      const { BrowserWindow } = require('electron');
-      BrowserWindow.getAllWindows().forEach((w) => w.hide());
+      if (process.versions.electron) {
+        try {
+          const { BrowserWindow } = require('electron');
+          BrowserWindow.getAllWindows().forEach((w) => w.hide());
+        } catch {
+          /* ignore */
+        }
+      }
     }, 3500);
   }
 
@@ -488,4 +514,4 @@ function killGame() {
   }
 }
 
-module.exports = { rootDir, dirs, listVersions, detectJava, launch, killGame, osName };
+module.exports = { rootDir, dirs, configure, listVersions, detectJava, launch, killGame, osName };

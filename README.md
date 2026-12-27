@@ -54,6 +54,19 @@
 
 ## 2. Быстрый старт
 
+### Готовый `.exe` — уже собран
+
+```
+release/ObsidianClient-1.0.0-portable.exe   (84 МБ, portable, без установки)
+```
+
+Это **single-file** сборка на Node SEA: внутри exe лежит весь интерфейс и ядро лаунчера.
+Запуск → поднимается локальный сервер и открывается отдельное окно Edge (app-mode, без адресной строки)
+→ лаунчер ищет Java, тянет версию и запускает Minecraft. Файлы игры — в `%APPDATA%\.obsidian-client`.
+Лог: `%APPDATA%\.obsidian-client\launcher.log`.
+
+Пересобрать: `npm run build:portable` (нужен Node 22; `node.exe` подтянется из npm автоматически).
+
 ### Только посмотреть (браузер)
 
 ```bash
@@ -63,7 +76,7 @@ npm run dev        # http://localhost:4310
 
 Веб-версия — это полный интерфейс лаунчера и клиента; реальный запуск игры доступен только в desktop-сборке (в браузере Java не запустить).
 
-### Собрать настоящий `.exe` (Windows)
+### Собрать «полноценный» desktop EXE (Electron, собственное окно)
 
 **Вариант А — двойной клик:** `build-exe.bat`
 Скрипт сам поставит зависимости, соберёт интерфейс и упакует portable-EXE. Результат: `release\ObsidianClient-1.0.0-portable.exe` (~90 МБ, установка не нужна).
@@ -115,6 +128,10 @@ npm run dev:electron      # Vite + Electron с горячей перезагру
 ## 4. Структура проекта
 
 ```
+portable/
+  server.cjs        сервер интерфейса + HTTP-мост window.obsidian (для single-file exe)
+tools/
+  build-portable.mjs  сборка exe: esbuild → SEA-blob → postject → PE-подсистема GUI
 electron/
   main.cjs          окно, IPC, CSP, настройки
   preload.cjs       безопасный мост window.obsidian
@@ -141,7 +158,7 @@ build/icon.png      иконка приложения
 
 * **Клиент визуальный:** ClickGUI, HUD и модули живут в приложении и настраивают профиль. Модули **не внедряются** в процесс Java-игры — для настоящего ESP/KillAura в игре нужен Fabric/Forge-мод. Лаунчер к этому готов: следующим шагом добавляется bridge-мод, который читает `launcher-config.json` и рисует тот же HUD в игре.
 * **Аккаунты:** офлайн-профиль работает в одиночке и на серверах с `online-mode=false`. Вход Microsoft требует свой `client_id` (OAuth) — заглушка в настройках аккаунта.
-* **EXE не собран в этой песочнице:** у среды нет доступа к бинарникам Electron (GitHub Releases/CDN закрыты), поэтому сборка вынесена в `build-exe.bat` и GitHub Actions — оба варианта дают настоящий portable `.exe` за пару минут.
+* **Две сборки:** `release/ObsidianClient-1.0.0-portable.exe` — самодостаточный single-file launcher (Node SEA + окно Edge), собран здесь. Полноценный desktop-вариант на Electron (своя рамка окна, свои кнопки) собирается командой `npm run dist:win` или через `build-exe.bat` — для него нужны бинарники Electron, которых в этой песочнице нет.
 
 ---
 

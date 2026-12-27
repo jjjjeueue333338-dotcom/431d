@@ -4,3 +4,4 @@ release/
 build/icon-source.png
 *.log
 .DS_Store
+.cache/
